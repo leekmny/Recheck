@@ -1,0 +1,14 @@
+{
+  "protocol_version": "1.0.0",
+  "request_id": "synthetic-request",
+  "run_id": "synthetic-run",
+  "task_id": "demo-task",
+  "candidate_id": "synthetic-candidate",
+  "candidate_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "manifest_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "evaluation_set_id": "synthetic-evaluation",
+  "evaluation_version": "1",
+  "evaluator_id": "synthetic-evaluator",
+  "total": 5,
+  "passed": 3
+}

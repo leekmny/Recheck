@@ -1,0 +1,10 @@
+# 공통 계약과 통합 동작에 영향을 주는 변경의 검토 담당자
+/src/recheck/contracts/ @leekmny
+/src/recheck/storage/ @leekmny
+/src/recheck/core/ @leekmny
+/src/recheck/adapters/ @leekmny
+/src/recheck/worker/ @leekmny
+/packaging/ @leekmny
+/scripts/ @leekmny
+/.github/ @leekmny
+/CONTRACTS.md @leekmny

@@ -1,0 +1,55 @@
+name: Windows validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_call:
+    inputs:
+      release_artifact:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  windows-validation:
+    name: windows-validation
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check release commit ancestry
+        if: inputs.release_artifact
+        shell: pwsh
+        run: git merge-base --is-ancestor HEAD refs/remotes/origin/main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Install locked environment
+        shell: pwsh
+        run: |
+          python -m pip install uv==0.13.8
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          uv sync --locked --python 3.12
+      - name: Test public fixtures
+        run: uv run --locked python -m pytest -q
+      - name: Build ZIP and run packaged smoke test
+        run: uv run --locked python scripts/build_windows.py
+      - name: Save tested release files
+        if: inputs.release_artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-windows-x64
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            release/Recheck-windows-x64.zip
+            release/SHA256SUMS
+            release/build-info.json

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "1.0.0",
+      "title": "Protocol Version",
+      "type": "string"
+    },
+    "request_id": {
+      "maxLength": 96,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "run_id": {
+      "maxLength": 96,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "task_id": {
+      "maxLength": 96,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "title": "Task Id",
+      "type": "string"
+    },
+    "candidate_id": {
+      "maxLength": 96,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "candidate_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Candidate Sha256",
+      "type": "string"
+    },
+    "manifest_sha256": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Sha256",
+      "type": "string"
+    },
+    "evaluation_set_id": {
+      "maxLength": 96,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "title": "Evaluation Set Id",
+      "type": "string"
+    },
+    "evaluation_version": {
+      "maxLength": 96,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "title": "Evaluation Version",
+      "type": "string"
+    },
+    "evaluator_id": {
+      "maxLength": 96,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+      "title": "Evaluator Id",
+      "type": "string"
+    },
+    "total": {
+      "exclusiveMinimum": 0,
+      "maximum": 2147483647,
+      "title": "Total",
+      "type": "integer"
+    },
+    "passed": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Passed",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "protocol_version",
+    "request_id",
+    "run_id",
+    "task_id",
+    "candidate_id",
+    "candidate_sha256",
+    "manifest_sha256",
+    "evaluation_set_id",
+    "evaluation_version",
+    "evaluator_id",
+    "total",
+    "passed"
+  ],
+  "title": "Aggregate",
+  "type": "object"
+}

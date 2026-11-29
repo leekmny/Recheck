@@ -1,0 +1,146 @@
+{
+  "$defs": {
+    "Capabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "isolation": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Isolation",
+          "type": "string"
+        },
+        "time_limit": {
+          "title": "Time Limit",
+          "type": "boolean"
+        },
+        "memory_limit": {
+          "title": "Memory Limit",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "isolation",
+        "time_limit",
+        "memory_limit"
+      ],
+      "title": "Capabilities",
+      "type": "object"
+    },
+    "DSL": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "DSL",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": [
+        "static",
+        "dynamic"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "adapter_id": {
+      "maxLength": 192,
+      "minLength": 1,
+      "title": "Adapter Id",
+      "type": "string"
+    },
+    "adapter_version": {
+      "maxLength": 192,
+      "minLength": 1,
+      "title": "Adapter Version",
+      "type": "string"
+    },
+    "protocol_version": {
+      "const": "1.0.0",
+      "title": "Protocol Version",
+      "type": "string"
+    },
+    "supported_os": {
+      "items": {
+        "maxLength": 192,
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Supported Os",
+      "type": "array"
+    },
+    "dsl": {
+      "items": {
+        "$ref": "#/$defs/DSL"
+      },
+      "minItems": 1,
+      "title": "Dsl",
+      "type": "array"
+    },
+    "runtime": {
+      "maxLength": 192,
+      "minLength": 1,
+      "title": "Runtime",
+      "type": "string"
+    },
+    "executable": {
+      "minLength": 1,
+      "title": "Executable",
+      "type": "string"
+    },
+    "entrypoint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Entrypoint"
+    },
+    "resources": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 128,
+      "title": "Resources",
+      "type": "array"
+    },
+    "capabilities": {
+      "$ref": "#/$defs/Capabilities"
+    }
+  },
+  "required": [
+    "kind",
+    "adapter_id",
+    "adapter_version",
+    "protocol_version",
+    "supported_os",
+    "dsl",
+    "runtime",
+    "executable",
+    "capabilities"
+  ],
+  "title": "Descriptor",
+  "type": "object"
+}

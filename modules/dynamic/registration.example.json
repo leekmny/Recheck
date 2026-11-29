@@ -1,0 +1,24 @@
+{
+  "kind": "dynamic",
+  "adapter_id": "team-dynamic",
+  "adapter_version": "0.0.0",
+  "protocol_version": "1.0.0",
+  "supported_os": [
+    "Windows"
+  ],
+  "dsl": [
+    {
+      "id": "replace-with-dsl-id",
+      "version": "replace-with-version"
+    }
+  ],
+  "runtime": "등록할 Python 3 인터프리터",
+  "executable": "runtime/python.exe",
+  "entrypoint": "../not_configured.py",
+  "resources": [],
+  "capabilities": {
+    "isolation": "none",
+    "time_limit": false,
+    "memory_limit": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "protocol_version": "1.0.0",
+  "dataset_id": "demo",
+  "dataset_version": "1",
+  "split_policy": {"id": "synthetic-splits", "version": "1"},
+  "evaluation_set": {"id": "synthetic-evaluation", "version": "1"},
+  "tasks": [
+    {
+      "task_id": "demo-train", "split": "train",
+      "dsl_id": "fixture-only", "dsl_version": "1", "constraints": {},
+      "description": "합성 훈련 작업. 정수에 1을 더합니다.",
+      "source": "Recheck synthetic fixture",
+      "public_examples": [{"id": "train-1", "input": 2, "expected": 3}]
+    },
+    {
+      "task_id": "demo-task", "split": "evaluation",
+      "dsl_id": "fixture-only", "dsl_version": "1", "constraints": {},
+      "description": "합성 시연 작업. 입력 정수를 그대로 반환합니다.",
+      "source": "Recheck synthetic fixture",
+      "public_examples": [{"id": "example-1", "input": 2, "expected": 2}]
+    },
+    {
+      "task_id": "demo-dev", "split": "dev",
+      "dsl_id": "fixture-only", "dsl_version": "1", "constraints": {},
+      "description": "합성 개발 작업. 문자열의 길이를 반환합니다.",
+      "source": "Recheck synthetic fixture",
+      "public_examples": [{"id": "dev-1", "input": "abc", "expected": 3}]
+    }
+  ]
+}

@@ -1,0 +1,426 @@
+{
+  "$defs": {
+    "Artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 512,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "size": {
+          "maximum": 4194304,
+          "minimum": 0,
+          "title": "Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "size",
+        "sha256"
+      ],
+      "title": "Artifact",
+      "type": "object"
+    },
+    "Comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "candidate_error",
+            "time_limit",
+            "memory_limit",
+            "error",
+            "unsupported"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "comparison": {
+          "enum": [
+            "match",
+            "mismatch",
+            "unavailable"
+          ],
+          "title": "Comparison",
+          "type": "string"
+        },
+        "actual": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "number"
+        },
+        "memory_bytes": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Memory Bytes"
+        },
+        "limit_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "time",
+                "memory"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limit Reason"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "comparison",
+        "actual",
+        "elapsed_ms"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    },
+    "Diagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "column": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "Diagnostic",
+      "type": "object"
+    },
+    "DynamicResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "const": "recheck.pipeline",
+          "title": "Protocol",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": "1.0.0",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "candidate_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Candidate Sha256",
+          "type": "string"
+        },
+        "adapter_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Adapter Id",
+          "type": "string"
+        },
+        "adapter_version": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "adapter_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Adapter Sha256",
+          "type": "string"
+        },
+        "request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Sha256",
+          "type": "string"
+        },
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/Artifact"
+          },
+          "maxItems": 16,
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "stage": {
+          "const": "dynamic",
+          "title": "Stage",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unsupported",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/$defs/Comparison"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "protocol",
+        "protocol_version",
+        "request_id",
+        "run_id",
+        "attempt_id",
+        "candidate_id",
+        "candidate_sha256",
+        "adapter_id",
+        "adapter_version",
+        "adapter_sha256",
+        "request_sha256",
+        "stage",
+        "status",
+        "results",
+        "elapsed_ms"
+      ],
+      "title": "DynamicResponse",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "StaticResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "const": "recheck.pipeline",
+          "title": "Protocol",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": "1.0.0",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "candidate_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Candidate Sha256",
+          "type": "string"
+        },
+        "adapter_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Adapter Id",
+          "type": "string"
+        },
+        "adapter_version": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "adapter_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Adapter Sha256",
+          "type": "string"
+        },
+        "request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Sha256",
+          "type": "string"
+        },
+        "artifacts": {
+          "items": {
+            "$ref": "#/$defs/Artifact"
+          },
+          "maxItems": 16,
+          "title": "Artifacts",
+          "type": "array"
+        },
+        "stage": {
+          "const": "static",
+          "title": "Stage",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unsupported",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "valid",
+            "invalid",
+            "unsupported",
+            "unavailable"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "maxItems": 64,
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "protocol",
+        "protocol_version",
+        "request_id",
+        "run_id",
+        "attempt_id",
+        "candidate_id",
+        "candidate_sha256",
+        "adapter_id",
+        "adapter_version",
+        "adapter_sha256",
+        "request_sha256",
+        "stage",
+        "status",
+        "verdict",
+        "diagnostics",
+        "elapsed_ms"
+      ],
+      "title": "StaticResponse",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "dynamic": "#/$defs/DynamicResponse",
+      "static": "#/$defs/StaticResponse"
+    },
+    "propertyName": "stage"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/StaticResponse"
+    },
+    {
+      "$ref": "#/$defs/DynamicResponse"
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "$defs": {
+    "DynamicRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "const": "recheck.pipeline",
+          "title": "Protocol",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": "1.0.0",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "candidate_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Candidate Sha256",
+          "type": "string"
+        },
+        "adapter_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Adapter Id",
+          "type": "string"
+        },
+        "adapter_version": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "adapter_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Adapter Sha256",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/Task"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/Policy"
+        },
+        "stage": {
+          "const": "dynamic",
+          "title": "Stage",
+          "type": "string"
+        },
+        "static_evidence": {
+          "$ref": "#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "protocol",
+        "protocol_version",
+        "request_id",
+        "run_id",
+        "attempt_id",
+        "candidate_id",
+        "candidate_sha256",
+        "adapter_id",
+        "adapter_version",
+        "adapter_sha256",
+        "task",
+        "source",
+        "policy",
+        "stage",
+        "static_evidence"
+      ],
+      "title": "DynamicRequest",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "candidate_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Candidate Sha256",
+          "type": "string"
+        },
+        "request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Sha256",
+          "type": "string"
+        },
+        "response_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Response Sha256",
+          "type": "string"
+        },
+        "verdict": {
+          "const": "valid",
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "candidate_sha256",
+        "request_sha256",
+        "response_sha256",
+        "verdict"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Example": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "input": {
+          "$ref": "#/$defs/JsonValue"
+        },
+        "expected": {
+          "$ref": "#/$defs/JsonValue"
+        }
+      },
+      "required": [
+        "id",
+        "input",
+        "expected"
+      ],
+      "title": "Example",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Policy": {
+      "additionalProperties": false,
+      "properties": {
+        "max_candidates": {
+          "default": 4,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Candidates",
+          "type": "integer"
+        },
+        "timeout_seconds": {
+          "default": 60.0,
+          "exclusiveMinimum": 0,
+          "maximum": 86400,
+          "title": "Timeout Seconds",
+          "type": "number"
+        },
+        "max_tokens": {
+          "default": 2048,
+          "maximum": 1048576,
+          "minimum": 1,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "tokens_per_candidate": {
+          "default": 512,
+          "maximum": 65536,
+          "minimum": 1,
+          "title": "Tokens Per Candidate",
+          "type": "integer"
+        },
+        "repeat_limit": {
+          "default": 2,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Repeat Limit",
+          "type": "integer"
+        },
+        "repeat_on": {
+          "default": "candidate_and_feedback",
+          "enum": [
+            "candidate_and_feedback",
+            "candidate",
+            "feedback"
+          ],
+          "title": "Repeat On",
+          "type": "string"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "temperature": {
+          "default": 0.0,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "module_timeout_seconds": {
+          "default": 15.0,
+          "exclusiveMinimum": 0,
+          "maximum": 86400,
+          "title": "Module Timeout Seconds",
+          "type": "number"
+        },
+        "candidate_time_ms": {
+          "default": 1000,
+          "exclusiveMinimum": 0,
+          "title": "Candidate Time Ms",
+          "type": "integer"
+        },
+        "candidate_memory_mb": {
+          "default": 128,
+          "exclusiveMinimum": 0,
+          "title": "Candidate Memory Mb",
+          "type": "integer"
+        }
+      },
+      "title": "Policy",
+      "type": "object"
+    },
+    "StaticRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol": {
+          "const": "recheck.pipeline",
+          "title": "Protocol",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": "1.0.0",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "request_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Request Id",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "candidate_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "candidate_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Candidate Sha256",
+          "type": "string"
+        },
+        "adapter_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Adapter Id",
+          "type": "string"
+        },
+        "adapter_version": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "adapter_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Adapter Sha256",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/Task"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "policy": {
+          "$ref": "#/$defs/Policy"
+        },
+        "stage": {
+          "const": "static",
+          "title": "Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocol",
+        "protocol_version",
+        "request_id",
+        "run_id",
+        "attempt_id",
+        "candidate_id",
+        "candidate_sha256",
+        "adapter_id",
+        "adapter_version",
+        "adapter_sha256",
+        "task",
+        "source",
+        "policy",
+        "stage"
+      ],
+      "title": "StaticRequest",
+      "type": "object"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "dataset_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "dataset_version": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Dataset Version",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Manifest Sha256",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "dsl_id": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Dsl Id",
+          "type": "string"
+        },
+        "dsl_version": {
+          "maxLength": 192,
+          "minLength": 1,
+          "title": "Dsl Version",
+          "type": "string"
+        },
+        "constraints": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Constraints",
+          "type": "object"
+        },
+        "public_examples": {
+          "items": {
+            "$ref": "#/$defs/Example"
+          },
+          "title": "Public Examples",
+          "type": "array"
+        }
+      },
+      "required": [
+        "task_id",
+        "dataset_id",
+        "dataset_version",
+        "manifest_sha256",
+        "description",
+        "dsl_id",
+        "dsl_version",
+        "constraints",
+        "public_examples"
+      ],
+      "title": "Task",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "dynamic": "#/$defs/DynamicRequest",
+      "static": "#/$defs/StaticRequest"
+    },
+    "propertyName": "stage"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/StaticRequest"
+    },
+    {
+      "$ref": "#/$defs/DynamicRequest"
+    }
+  ]
+}

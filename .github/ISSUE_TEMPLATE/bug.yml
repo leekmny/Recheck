@@ -1,0 +1,59 @@
+name: 오류 보고
+description: 공개 재현 사례로 원인을 확인합니다.
+title: "[버그] "
+body:
+  - type: markdown
+    attributes:
+      value: 공개 가능하도록 새로 만든 예제를 사용해 주세요. 실제 숨김 입력·정답, API 키, 내부 원본 로그와 개인 경로는 제외합니다.
+  - type: input
+    id: run
+    attributes:
+      label: Run ID
+      description: 실행 전 오류라면 '실행 전'으로 적어 주세요.
+    validations:
+      required: true
+  - type: input
+    id: candidate
+    attributes:
+      label: 후보 SHA-256
+      description: 후보 생성 전 오류라면 '생성 전'으로 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: 버전과 환경
+      description: 앱·모듈·계약 버전, OS, 소스 또는 배포 EXE, 시연 또는 실제 연결
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 공개 재현 입력과 실행 순서
+      description: 최소 합성 데이터 또는 공개 fixture, 반복 재현 여부
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대한 결과
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제 결과와 오류 코드
+    validations:
+      required: true
+  - type: dropdown
+    id: cause
+    attributes:
+      label: 추정 원인
+      options:
+        - 원인 미확인
+        - 통합·모델·학습·배포
+        - 정적 분석
+        - 공개 실행
+        - 데이터·독립 평가
+    validations:
+      required: true
